@@ -6,11 +6,13 @@ import FormCards from "../FormCards";
 import { useCardList } from "../store/CardStore";
 import { useDeckCards } from "../store/CardStore";
 import { useOpenStudyDesk } from "../store/StudyStore";
+import { useButton } from "../store/CardStore";
 
-const CardsList = ({ current, nextCard }) => {
+const CardsList = ({}) => {
   const [flipped, setFlipped] = useState(false);
   const rateCards = useCardList((state) => state.rateCards);
   const safeCards = useDeckCards();
+  const current = useCardList((state) => state.current);
 
   const isOpen = useFormcCard((state) => state.isOpen);
   const toggleForm = useFormcCard((state) => state.setIsOpen);
@@ -21,6 +23,7 @@ const CardsList = ({ current, nextCard }) => {
 
   const deleteCard = useCardList((state) => state.deleteCard);
   const activeDeskId = useOpenStudyDesk((state) => state.activeDeskId);
+  const { nextCard } = useButton();
 
   if (isOpen) {
     return <FormCards />;
@@ -70,21 +73,21 @@ const CardsList = ({ current, nextCard }) => {
 
             <div className="flex w-full justify-between p-[10px]">
               <Button
-                variant="Again"
+                variant="again"
                 onClick={(e) => {
-                  (e.stopPropagation(),
-                    rateCards(activeDeskId, item.id, 0),
-                    nextCard());
+                  e.stopPropagation();
+                  rateCards(activeDeskId, item.id, 0);
+                  nextCard();
                 }}
               >
                 Again
               </Button>
               <Button
-                variant="Good"
+                variant="good"
                 onClick={(e) => {
-                  (e.stopPropagation(),
-                    rateCards(activeDeskId, item.id, 4),
-                    nextCard());
+                  e.stopPropagation();
+                  rateCards(activeDeskId, item.id, 4);
+                  nextCard();
                 }}
               >
                 Good

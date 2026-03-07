@@ -8,9 +8,9 @@ const Button = ({ children, variant, type, className, ...props }) => {
       "flex bg-[var(--color-button)] p-[10px] rounded-md border-black font-medium",
     variant === "primaryWhite" &&
       "flex bg-[#fff] rounded-4xl text-[var(--spacing-200)] p-[12px] text-black font-semibold border border-solid border-black",
-    variant === "Again" &&
+    variant === "again" &&
       "flex bg-again rounded-md text-[var(--spacing-200)] p-[12px] text-black font-semibold border border-solid border-black",
-    variant === "Good" &&
+    variant === "good" &&
       "flex bg-emerald-700 rounded-md text-[var(--spacing-200)] p-[12px] text-black font-semibold border border-solid border-black"
   );
   return (

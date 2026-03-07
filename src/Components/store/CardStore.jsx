@@ -5,6 +5,14 @@ import { persist } from "zustand/middleware";
 export const useCardList = create(
   persist((set) => ({
     cards: {},
+    current: 0,
+
+    setCurrent: (updater) => {
+      set((state) => ({
+        current:
+          typeof updater === "function" ? updater(state.current) : updater,
+      }));
+    },
 
     addCard: (deskId, question, answer) => {
       if (!deskId) return;
@@ -66,7 +74,7 @@ export const useCardList = create(
       set((state) => {
         const card = state.cards[deskId] || [];
 
-        const upadate = card.map((item) => {
+        const update = card.map((item) => {
           if (item.id !== cardId) return item;
 
           let newRepetitions = item.repetitions || 0;
@@ -103,7 +111,7 @@ export const useCardList = create(
         return {
           cards: {
             ...state.cards,
-            [deskId]: upadate,
+            [deskId]: update,
           },
         };
       });
@@ -127,4 +135,19 @@ export const useDeckCards = () => {
   });
 
   return safeCards;
+};
+
+export const useButton = () => {
+  const setCurrent = useCardList((state) => state.setCurrent);
+  const safeCards = useDeckCards();
+
+  const nextCard = () => {
+    setCurrent((prev) => (prev === safeCards.length - 1 ? 0 : prev + 1));
+  };
+
+  const prevCard = () => {
+    setCurrent((prev) => (prev === 0 ? safeCards.length - 1 : prev - 1));
+  };
+
+  return { nextCard, prevCard };
 };

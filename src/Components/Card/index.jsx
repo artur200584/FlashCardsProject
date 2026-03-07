@@ -5,21 +5,13 @@ import CardsList from "../CardsList";
 import AngleLeft from "../../assets/angle-left.png";
 import AngleRigth from "../../assets/angle-right.png";
 import FormCards from "../FormCards";
-import { useState } from "react";
+import { useButton } from "../store/CardStore";
 
 const Card = () => {
-  const [current, setCurrent] = useState(0);
   const safeCards = useDeckCards();
   const isOpen = useOpenForm((state) => state.isOpen);
   const setOpenForm = useOpenForm((state) => state.setIsOpen);
-
-  const nextCard = () => {
-    setCurrent((prev) => (prev === safeCards.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevCard = () => {
-    setCurrent((prev) => (prev === 0 ? safeCards.length - 1 : prev - 1));
-  };
+  const { nextCard, prevCard } = useButton();
 
   return (
     <>
@@ -33,7 +25,7 @@ const Card = () => {
         </section>
       ) : (
         <>
-          <CardsList current={current} nextCard={nextCard} />
+          <CardsList />
           <Button variant="button" onClick={setOpenForm}>
             Add Card
           </Button>
