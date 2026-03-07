@@ -1,64 +1,45 @@
-import Inputs from "../InputField";
-// import { useFormStore, useFormcCard } from "../store/DeskStore";
-import { useFormStore } from "../store/FormStore";
-import { useFormcCard } from "../store/FormCardStore";
-import clsx from "clsx";
+import { useDeckCards } from "../store/CardStore";
+import { useOpenForm } from "../store/FormCardStore";
 import Button from "../Button";
+import CardsList from "../CardsList";
+import AngleLeft from "../../assets/angle-left.png";
+import AngleRigth from "../../assets/angle-right.png";
+import FormCards from "../FormCards";
+import { useButton } from "../store/CardStore";
 
 const Card = () => {
-  const error = useFormStore((state) => state.error);
-  const setError = useFormStore((state) => state.setError);
-
-  const inputQuestion = useFormcCard((state) => state.inputQuestion);
-  const setInputQuestion = useFormcCard((state) => state.setInputQuestion);
-  const inputAnswer = useFormcCard((state) => state.inputAnswer);
-  const setInputAnswer = useFormcCard((state) => state.setInputAnswer);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    if (inputQuestion.trim() === "" || inputAnswer.trim() === "") {
-      setError("Введіть назву картки");
-    } else {
-      setError("");
-    }
-  };
+  const safeCards = useDeckCards();
+  const isOpen = useOpenForm((state) => state.isOpen);
+  const setOpenForm = useOpenForm((state) => state.setIsOpen);
+  const { nextCard, prevCard } = useButton();
 
   return (
-    <section className="flex w-auto h-auto p-[10px] rounded-sm bg-again">
-      <Inputs
-        label="Card Qweihen"
-        palsholder="ведіть питання"
-        value={inputQuestion}
-        error={error}
-        onChange={(e) => setInputQuestion(e.target.value)}
-      >
-        <form
-          className="flex flex-col items-center gap-[10px]"
-          onSubmit={handleSubmit}
-        >
-          <div className="flex flex-col">
-            <label className=" mr-2.5 text-[20px] font-bold" htmlFor="answer">
-              answer
-            </label>
-            <input
-              className={clsx(
-                "border border-gray-300 px-3",
-                error && "border-red-500"
-              )}
-              type="text"
-              placeholder="ведіть відповідь"
-              id="answer"
-              value={inputAnswer}
-              onChange={(e) => setInputAnswer(e.target.value)}
-            />
-          </div>
-          <Button type="submit" variant="button">
-            Save
+    <>
+      {isOpen ? (
+        <section className="flex w-auto h-auto p-[10px] rounded-sm bg-again">
+          <FormCards
+            labelInputs="Card Qweihen"
+            palsholderInputs="ведіть питання"
+            formLabel="answer"
+          />
+        </section>
+      ) : (
+        <>
+          <CardsList />
+          <Button variant="button" onClick={setOpenForm}>
+            Add Card
           </Button>
-        </form>
-      </Inputs>
-    </section>
+          <Button
+            className="items-center justify-between"
+            variant="primaryWhite"
+          >
+            <img src={AngleLeft} alt="image" onClick={prevCard} />
+            Button
+            <img src={AngleRigth} alt="image" onClick={nextCard} />
+          </Button>
+        </>
+      )}
+    </>
   );
 };
 

@@ -44,7 +44,7 @@ const Form = () => {
       >
         <Inputs
           label="Desk Name"
-          palsholder="Вуудіть назву колоди"
+          palsholder="Веддіть назву колоди"
           value={inputValue}
           onChange={handleNameChange}
           error={error}

@@ -1,17 +1,21 @@
 import Button from "../Button";
 import { useDeskStore } from "../store/DeskStore";
 import { useOpenStudyDesk } from "../store/StudyStore";
+import { useCardList } from "../store/CardStore";
 import book from "../../assets/book.png";
 
 const DeskList = () => {
   const desks = useDeskStore((state) => state.desk);
   const deleteDesk = useDeskStore((state) => state.deleteDesk);
   const isOpenStudyDesk = useOpenStudyDesk((state) => state.openStudyDesk);
+  const getCards = useCardList((state) => state.cards);
 
   return (
-    <section className="deskList flex w-full gap-[20px] p-[20px] mb-[50px] items-center m-auto">
+    <section className="deskList flex w-full gap-[20px] mb-[50px] items-center">
       <div className="flex w-screen flex-wrap gap-[10px] justify-center items-center">
         {desks.map((item) => {
+          const deskCards = getCards[item.id] || [];
+          const countCards = deskCards.length;
           return (
             <div className="flex w-[400px] h-[500px] bg-[var(--color-new)] rounded-md p-[10px]">
               <div className="flex flex-col justify-center  w-full h-full gap-[5px]">
@@ -19,6 +23,7 @@ const DeskList = () => {
                   <p>{item.emoji}</p>
                   <h2 className="text-[30px]">{item.name}</h2>
                 </div>
+                <span>{countCards} Cards</span>
                 <div className="mt-auto flex justify-between">
                   <Button
                     variant="button"

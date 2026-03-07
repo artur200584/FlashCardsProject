@@ -6,6 +6,12 @@ export const useOpenStudyDesk = create((set) => ({
 
   openStudyDesk: (id) => set({ isOpenModal: true, activeDeskId: id }),
   closeStudyDesk: () => set({ isOpenModal: false, activeDeskId: null }),
+
+  setActiveDeskId: (id) => {
+    set({
+      activeDeskId: id,
+    });
+  },
 }));
 
 export const useOpenCard = create((set) => ({
