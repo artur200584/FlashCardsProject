@@ -6,6 +6,16 @@ export const useCardList = create(
   persist((set) => ({
     cards: {},
     current: 0,
+    correctByDeck: {},
+
+    inCorrect: (deskId) => {
+      set((state) => ({
+        correctByDeck: {
+          ...state.correctByDeck,
+          [deskId]: (state.correctByDeck[deskId] || 0) + 1,
+        },
+      }));
+    },
 
     setCurrent: (updater) => {
       set((state) => ({

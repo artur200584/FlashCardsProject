@@ -9,11 +9,14 @@ const DeskList = () => {
   const deleteDesk = useDeskStore((state) => state.deleteDesk);
   const isOpenStudyDesk = useOpenStudyDesk((state) => state.openStudyDesk);
   const getCards = useCardList((state) => state.cards);
+  const activeDeskId = useOpenStudyDesk((state) => state.activeDeskId);
+  const correct = useCardList((s) => s.correctByDeck);
 
   return (
     <section className="deskList flex w-full gap-[20px] mb-[50px] items-center">
       <div className="flex w-screen flex-wrap gap-[10px] justify-center items-center">
         {desks.map((item) => {
+          const correctForThisDesk = correct[item.id] || 0;
           const deskCards = getCards[item.id] || [];
           const countCards = deskCards.length;
           return (
@@ -24,6 +27,9 @@ const DeskList = () => {
                   <h2 className="text-[30px]">{item.name}</h2>
                 </div>
                 <span>{countCards} Cards</span>
+                <div>
+                  <p>{correctForThisDesk} / Вивчені карточки</p>
+                </div>
                 <div className="mt-auto flex justify-between">
                   <Button
                     variant="button"
