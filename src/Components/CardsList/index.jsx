@@ -8,7 +8,7 @@ import { useDeckCards } from "../store/CardStore";
 import { useOpenStudyDesk } from "../store/StudyStore";
 import { useButton } from "../store/CardStore";
 
-const CardsList = ({}) => {
+const CardsList = () => {
   const [flipped, setFlipped] = useState(false);
   const rateCards = useCardList((state) => state.rateCards);
   const safeCards = useDeckCards();
@@ -24,6 +24,7 @@ const CardsList = ({}) => {
   const deleteCard = useCardList((state) => state.deleteCard);
   const activeDeskId = useOpenStudyDesk((state) => state.activeDeskId);
   const { nextCard } = useButton();
+  const inCorrect = useCardList((state) => state.inCorrect);
 
   if (isOpen) {
     return <FormCards />;
@@ -87,6 +88,7 @@ const CardsList = ({}) => {
                 onClick={(e) => {
                   e.stopPropagation();
                   rateCards(activeDeskId, item.id, 4);
+                  inCorrect(activeDeskId);
                   nextCard();
                 }}
               >
